@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2
+
+- Builds on Galva Android SDK `galva-sdk` **1.6.1** (was 1.5.1).
+- **Fixes Galva's billing turning itself off in release builds that use R8** (`isMinifyEnabled = true`). R8 renamed or removed the Play Billing classes galva-sdk looks up by name, so it logged `Galva SDK requires Play Billing 8.0+, but the app has no Play Billing Library` and reported no purchases. galva-sdk 1.6.1 ships the keep rules; apps need none of their own.
+- Reports the newest Play purchase of **each product**, no longer only the newest one, so all of a user's active subscriptions are linked (galva-sdk 1.6.0).
+- **Fixes in-app messages not shown with `autoDisplayInAppMessages = true`** when `Galva.configure` runs after an activity is already resumed. The SDK only learned of an activity from `onActivityResumed` after `configure`, so it logged `In-app message <id> not shown — no visible activity` until the user left the app and came back. galva-sdk 1.5.2 and later use the activity passed to `configure` when that activity is resumed. Apps that configure in `Application.onCreate`, as the README shows, weren't affected.
+- No API changes.
+
 ## 1.0.1
 
 - Builds on Galva Android SDK `galva-sdk` **1.5.1** (was 1.3.0).

@@ -16,7 +16,7 @@ internal interface GalvaAdapter {
     fun setAttributes(attributes: RevenueCatAttributes)
     fun setPurchaseController(controller: GalvaPurchaseController)
 
-    /** Reports the device's newest Play purchase to Galva now, like iOS's `reconcileTransactions`. */
+    /** Reports the device's newest Play purchase of each product to Galva now, like iOS's `reconcileTransactions`. */
     fun reconcileTransactions()
 }
 
